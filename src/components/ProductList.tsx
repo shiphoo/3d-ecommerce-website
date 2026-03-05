@@ -9,7 +9,7 @@ interface ProductListProps {
 }
 
 export default function ProductList({ initialProducts }: ProductListProps) {
-  const { products: storeProducts, setProducts, selectedCategory, setSelectedCategory, filteredProducts } =
+  const { products: storeProducts, setProducts, selectedCategory, setSelectedCategory } =
     useProductStore();
 
   const initialized = useRef<boolean | null>(null);
@@ -18,7 +18,10 @@ export default function ProductList({ initialProducts }: ProductListProps) {
     initialized.current = true;
   }
 
-  const products = storeProducts.length > 0 ? filteredProducts() : initialProducts;
+  const allProducts = storeProducts.length > 0 ? storeProducts : initialProducts;
+  const products = selectedCategory
+    ? allProducts.filter((p) => p.category === selectedCategory)
+    : allProducts;
   const categories = Array.from(new Set(initialProducts.map((p) => p.category)));
 
   return (
