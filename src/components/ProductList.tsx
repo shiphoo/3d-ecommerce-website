@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useRef } from "react";
 import { useProductStore } from "@/store/useProductStore";
 import type { Product } from "@/db/schema";
 
@@ -9,14 +9,16 @@ interface ProductListProps {
 }
 
 export default function ProductList({ initialProducts }: ProductListProps) {
-  const { setProducts, selectedCategory, setSelectedCategory, filteredProducts } =
+  const { products: storeProducts, setProducts, selectedCategory, setSelectedCategory, filteredProducts } =
     useProductStore();
 
-  useEffect(() => {
+  const initialized = useRef<boolean | null>(null);
+  if (initialized.current == null) {
     setProducts(initialProducts);
-  }, [initialProducts, setProducts]);
+    initialized.current = true;
+  }
 
-  const products = filteredProducts();
+  const products = storeProducts.length > 0 ? filteredProducts() : initialProducts;
   const categories = Array.from(new Set(initialProducts.map((p) => p.category)));
 
   return (
