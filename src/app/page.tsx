@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { db } from "@/db";
 import { products } from "@/db/schema";
 import ProductList from "@/components/ProductList";
@@ -13,15 +14,15 @@ export default async function Home() {
             🖨️ 3D Print Shop
           </h1>
           <nav className="flex gap-4 text-sm text-zinc-600 dark:text-zinc-400">
-            <a href="/" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+            <Link href="/" className="hover:text-zinc-900 dark:hover:text-zinc-100">
               Home
-            </a>
-            <a href="#" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+            </Link>
+            <Link href="#" className="hover:text-zinc-900 dark:hover:text-zinc-100">
               About
-            </a>
-            <a href="#" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+            </Link>
+            <Link href="#" className="hover:text-zinc-900 dark:hover:text-zinc-100">
               Contact
-            </a>
+            </Link>
           </nav>
         </div>
       </header>
